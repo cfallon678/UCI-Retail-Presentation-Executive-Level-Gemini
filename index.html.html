@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Retail | Executive Commercial Performance Briefing</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        },
+        colors: {
+          navy: {
+            950: '#0d1a30',
+            900: '#142744',
+            800: '#172b4d',
+            700: '#213d6b',
+          },
+          brand: {
+            blue: '#2878b5',
+            teal: '#159b8a',
+            amber: '#e7a23b',
+            red: '#c85c62',
+            canvas: '#f4f6fa',
+            ink: '#17243a',
+            muted: '#617086',
+            line: '#e4e9f1'
+          }
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background-color: #0d1a30;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    user-select: none;
+  }
+
+  /* Slide transition mechanics */
+  .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px) scale(0.992);
+    transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.36s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    z-index: 10;
+  }
+
+  /* Subtle card elevation */
+  .exec-card {
+    background: #ffffff;
+    border: 1px solid #e4e9f1;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px -4px rgba(20, 39, 68, 0.06);
+  }
+
+  /* Custom subtle grid texture for title slide */
+  .bg-grid-navy {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* SVG animation transitions */
+  .chart-bar {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .chart-bar:hover {
+    opacity: 0.88;
+  }
+
+  /* Hide scrollbars while keeping layout safe on very small heights */
+  .slide-body {
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .slide-body::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+</head>
+<body class="text-brand-ink antialiased flex flex-col h-screen w-screen overflow-hidden">
+
+  <!-- Main Presentation Stage -->
+  <main id="deck-stage" class="relative flex-1 w-full h-full overflow-hidden bg-brand-canvas">
+
+    <!-- =====================================================================
+         SLIDE 1: TITLE & EXECUTIVE HEADLINE (1 Min)
+    ====================================================================== -->
+    <section class="slide active bg-gradient-to-br from-navy-950 via-navy-900 to-[#1e496b] text-white bg-grid-navy" data-slide="1" data-duration="1:00">
+      <div class="max-w-[1380px] w-full mx-auto h-full px-6 sm:px-12 py-6 sm:py-9 flex flex-col justify-between slide-body">
+        
+        <!-- Top Metadata Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-full bg-brand-teal/20 border border-brand-teal/40 text-teal-300 text-xs font-bold uppercase tracking-widest">Management Briefing</span>
+            <span class="text-slate-300 text-xs sm:text-sm font-medium">10-Minute Executive Walkthrough</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-300">
+            <span class="bg-white/10 px-3 py-1 rounded-lg font-medium">Dataset: 1 Dec 2010 – 9 Dec 2011</span>
+            <span class="bg-white/10 px-3 py-1 rounded-lg font-semibold text-white">Currency: GBP (£)</span>
+          </div>
+        </div>
+
+        <!-- Hero Title Block -->
+        <div class="my-auto py-3">
+          <p class="text-teal-300 font-bold uppercase tracking-[0.18em] text-xs sm:text-sm mb-2">Commercial Performance Review</p>
+          <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.06] max-w-4xl text-white">
+            Online Retail: Revenue Concentration, Seasonal Velocity &amp; Key Account Risk
+          </h1>
+          <p class="mt-3 text-slate-300 text-sm sm:text-lg max-w-3xl leading-relaxed">
+            Diagnostic synthesis of 541,909 transaction lines across 38 markets — highlighting Q4 momentum, UK core dominance, and acute account dependency in Ireland.
+          </p>
+        </div>
+
+        <!-- 4 Bold Headline KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 my-2">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Net Transaction Value</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-teal"></span>
+            </div>
+            <div class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white my-1.5">£9.75m</div>
+            <div class="text-xs text-slate-300">£10.67m gross less <span class="text-rose-300 font-semibold">-£0.92m</span> adj.</div>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-300">UK Revenue Share</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-blue"></span>
+            </div>
+            <div class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white my-1.5">84.7%</div>
+            <div class="text-xs text-slate-300"><span class="text-white font-semibold">£8.29m</span> net (filtered merchandise base)</div>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-300">#3 Market: Ireland</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-amber"></span>
+            </div>
+            <div class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white my-1.5">£264.4k</div>
+            <div class="text-xs text-slate-300"><span class="text-amber-300 font-semibold">£755</span> avg. invoice (2.1× UK average)</div>
+          </div>
+
+          <div class="bg-rose-950/50 backdrop-blur-md border border-rose-400/35 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-200">Irish Concentration</span>
+              <span class="px-2 py-0.5 rounded bg-brand-red text-[10px] font-bold uppercase text-white">Key Risk</span>
+            </div>
+            <div class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white my-1.5">98.3%</div>
+            <div class="text-xs text-rose-200">Identified Irish revenue from <span class="text-white font-bold">2 accounts</span></div>
+          </div>
+        </div>
+
+        <!-- Executive Thesis Callout -->
+        <div class="mt-3 bg-white/95 text-brand-ink rounded-2xl p-4 sm:px-6 sm:py-4 border-l-[6px] border-brand-teal shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-teal block">Executive Thesis</span>
+            <p class="text-sm sm:text-base font-semibold text-navy-900 leading-snug">
+              Immediately ring-fence Ireland's top two accounts while testing broader market acquisition—and align Q4 inventory to the Sept–Nov surge after stripping accounting noise from product rankings.
+            </p>
+          </div>
+          <div class="shrink-0 text-right hidden md:block">
+            <span class="text-xs font-semibold text-brand-muted">Directional Transaction Data</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 2: TOP 5 COMMERCIAL INSIGHTS — OVERVIEW MATRIX (2 Min)
+    ====================================================================== -->
+    <section class="slide bg-brand-canvas" data-slide="2" data-duration="2:00">
+      <div class="max-w-[1380px] w-full mx-auto h-full px-6 sm:px-12 py-5 sm:py-7 flex flex-col justify-between slide-body">
+        
+        <!-- Header -->
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-brand-line pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-blue">Executive Synthesis · Slide 02</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Top 5 Commercial Insights</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-brand-muted font-medium">Five core takeaways distilled from 541.9k transaction records</p>
+        </div>
+
+        <!-- 5-Pillar Matrix (Top row 3 cards, Bottom row 2 wide cards) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-auto pt-2">
+          
+          <!-- Insight 1 -->
+          <div class="exec-card p-5 flex flex-col justify-between border-t-4 border-t-brand-blue">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-lg bg-navy-900 text-white font-extrabold text-sm flex items-center justify-center">01</span>
+                <span class="px-2.5 py-1 rounded-full bg-blue-50 text-brand-blue text-xs font-bold">Revenue &amp; Q4 Surge</span>
+              </div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">£1.46m <span class="text-sm font-semibold text-brand-muted">Nov Peak</span></div>
+              <h3 class="text-base font-bold text-brand-ink mt-1">Pronounced Autumn Uplift</h3>
+              <p class="text-xs sm:text-sm text-brand-muted mt-1.5 leading-relaxed">
+                Net sales reach <strong>£9.75m</strong> overall, accelerating sharply across Sept (£1.02m), Oct (£1.07m), and Nov (£1.46m). Dec 2011 ends Dec 9—requiring like-for-like YoY baseline checks.
+              </p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-brand-line flex items-center justify-between text-xs">
+              <span class="text-brand-muted">Sept–Nov Share:</span>
+              <span class="font-bold text-navy-900">36.4% of total net value</span>
+            </div>
+          </div>
+
+          <!-- Insight 2 -->
+          <div class="exec-card p-5 flex flex-col justify-between border-t-4 border-t-brand-teal">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-lg bg-navy-900 text-white font-extrabold text-sm flex items-center justify-center">02</span>
+                <span class="px-2.5 py-1 rounded-full bg-teal-50 text-brand-teal text-xs font-bold">Geographic Mix</span>
+              </div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">2.1× <span class="text-sm font-semibold text-brand-muted">Irish Order Size</span></div>
+              <h3 class="text-base font-bold text-brand-ink mt-1">UK Core + High-Ticket Irish Tail</h3>
+              <p class="text-xs sm:text-sm text-brand-muted mt-1.5 leading-relaxed">
+                UK anchors <strong>84.7%</strong> (£8.29m) of filtered sales. Ireland ranks #3 at <strong>£264.4k</strong> (ahead of Germany &amp; France) with a <strong>£755</strong> avg. invoice vs. £358 in the UK.
+              </p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-brand-line flex items-center justify-between text-xs">
+              <span class="text-brand-muted">International Tail (37 markets):</span>
+              <span class="font-bold text-navy-900">15.3% of net value</span>
+            </div>
+          </div>
+
+          <!-- Insight 3 -->
+          <div class="exec-card p-5 flex flex-col justify-between border-t-4 border-t-brand-red bg-rose-50/20">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-8 h-8 rounded-lg bg-brand-red text-white font-extrabold text-sm flex items-center justify-center">03</span>
+                <span class="px-2.5 py-1 rounded-full bg-rose-100 text-brand-red text-xs font-bold">Single-Point Risk</span>
+              </div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-brand-red tracking-tight">98.27% <span class="text-sm font-semibold text-brand-muted">2 Accounts</span></div>
+              <h3 class="text-base font-bold text-brand-ink mt-1">Extreme Irish Concentration</h3>
+              <p class="text-xs sm:text-sm text-brand-muted mt-1.5 leading-relaxed">
+                Almost all identified Irish revenue stems from just two buyers: <strong>#14911</strong> (£132.6k / 53.0%) and <strong>#14156</strong> (£113.4k / 45.3%). Losing either wipes out market scale.
+              </p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-brand-line flex items-center justify-between text-xs">
+              <span class="text-brand-muted">3rd ID Account + Anonymous:</span>
+              <span class="font-bold text-brand-red">£4.3k ID + £13.0k anon.</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Row: Insights 4 & 5 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-auto pb-1">
+          
+          <!-- Insight 4 -->
+          <div class="exec-card p-5 flex flex-col justify-between border-l-4 border-l-brand-amber">
+            <div class="flex items-start gap-4">
+              <span class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-white font-extrabold text-sm flex items-center justify-center mt-0.5">04</span>
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-base sm:text-lg font-bold text-navy-900">Dual Product Engines: High-Value Heroes vs. High-Velocity Staples</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">Merchandising</span>
+                </div>
+                <p class="text-xs sm:text-sm text-brand-muted mt-1.5 leading-relaxed">
+                  <strong>Regency Cakestand 3 Tier</strong> leads net value at <strong>£164.8k</strong>, while <strong>Small Popcorn Holder</strong> leads unit velocity at <strong>56.5k units</strong>. Reorder decisions require pairing both rankings with gross margin and supplier lead times.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Insight 5 -->
+          <div class="exec-card p-5 flex flex-col justify-between border-l-4 border-l-navy-800">
+            <div class="flex items-start gap-4">
+              <span class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-white font-extrabold text-sm flex items-center justify-center mt-0.5">05</span>
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-base sm:text-lg font-bold text-navy-900">Reporting Hygiene &amp; Margin Blind Spots Distort Raw Views</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-navy-800 border border-slate-300 text-xs font-bold">Governance</span>
+                </div>
+                <p class="text-xs sm:text-sm text-brand-muted mt-1.5 leading-relaxed">
+                  <strong>-£0.92m</strong> in negative lines are predominantly cancellations (£897k), <strong>24.9%</strong> of rows lack CustomerIDs, and non-merchandise codes (POST, DOT, AMAZONFEE) inflate raw SKU lists. Gross margin and COGS are absent.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 3: REVENUE BRIDGE & SEASONALITY (Insights 1 & 5) (2 Min)
+    ====================================================================== -->
+    <section class="slide bg-brand-canvas" data-slide="3" data-duration="2:00">
+      <div class="max-w-[1380px] w-full mx-auto h-full px-6 sm:px-12 py-5 sm:py-7 flex flex-col justify-between slide-body">
+        
+        <!-- Header -->
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-brand-line pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-blue">Insights 01 &amp; 05 · Slide 03</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Revenue Bridge, Adjustments &amp; Seasonality</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-white border border-brand-line text-xs font-semibold text-navy-900">Raw Extract: £9.75m Net</span>
+          </div>
+        </div>
+
+        <!-- Two-Column Visual Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto py-2">
+          
+          <!-- LEFT COLUMN (5 cols): Waterfall Bridge + Data Hygiene Callout -->
+          <div class="lg:col-span-5 flex flex-col gap-4 justify-between">
+            <div class="exec-card p-5 flex-1 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-1">
+                <h3 class="text-base font-bold text-navy-900">Transaction Value Bridge (£m)</h3>
+                <span class="text-xs font-semibold text-brand-muted">Gross to Net</span>
+              </div>
+              
+              <!-- SVG Waterfall Chart -->
+              <svg class="w-full h-auto max-h-[210px]" viewBox="0 0 460 225" role="img" aria-label="Value Bridge: Positive sales £10.67m, Negative adjustments -£0.92m, Net value £9.75m">
+                <!-- Gridlines -->
+                <line x1="30" y1="30" x2="430" y2="30" stroke="#edf1f7" stroke-dasharray="4 4"/>
+                <line x1="30" y1="80" x2="430" y2="80" stroke="#edf1f7" stroke-dasharray="4 4"/>
+                <line x1="30" y1="130" x2="430" y2="130" stroke="#edf1f7" stroke-dasharray="4 4"/>
+                <line x1="30" y1="180" x2="430" y2="180" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                <!-- Connector Lines -->
+                <line x1="145" y1="32" x2="185" y2="32" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.5"/>
+                <line x1="275" y1="45" x2="315" y2="45" stroke="#94a3b8" stroke-dasharray="3 3" stroke-width="1.5"/>
+
+                <!-- Bar 1: Positive Sales (£10.67m -> height 148px from y=32 to 180) -->
+                <rect class="chart-bar" x="55" y="32" width="90" height="148" rx="8" fill="#2878b5"/>
+                <text x="100" y="23" text-anchor="middle" fill="#17243a" font-size="14" font-weight="800">£10.67m</text>
+                <text x="100" y="199" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">Positive Lines</text>
+
+                <!-- Bar 2: Negative Adjustments (-£0.92m -> floating from y=32 to y=45) -->
+                <rect class="chart-bar" x="185" y="32" width="90" height="16" rx="5" fill="#c85c62"/>
+                <text x="230" y="23" text-anchor="middle" fill="#c85c62" font-size="14" font-weight="800">-£0.92m</text>
+                <text x="230" y="66" text-anchor="middle" fill="#c85c62" font-size="11" font-weight="700">(-8.6%)</text>
+                <text x="230" y="199" text-anchor="middle" fill="#475569" font-size="12" font-weight="600">Negative Lines</text>
+
+                <!-- Bar 3: Net Value (£9.75m -> height 135px from y=45 to 180) -->
+                <rect class="chart-bar" x="315" y="45" width="90" height="135" rx="8" fill="#159b8a"/>
+                <text x="360" y="36" text-anchor="middle" fill="#159b8a" font-size="14" font-weight="800">£9.75m</text>
+                <text x="360" y="199" text-anchor="middle" fill="#17243a" font-size="12" font-weight="700">Net Value</text>
+              </svg>
+            </div>
+
+            <!-- Data Quality & Hygiene Card -->
+            <div class="exec-card p-4 bg-rose-50/40 border-l-4 border-l-brand-red">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-brand-red">Data Hygiene &amp; Adjustment Breakdown</span>
+                <span class="text-[11px] font-semibold text-brand-muted">541,909 Total Rows</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center mb-2.5">
+                <div class="bg-white rounded-xl p-2 border border-rose-100">
+                  <div class="text-base sm:text-lg font-extrabold text-navy-900">£897k</div>
+                  <div class="text-[10px] text-brand-muted font-medium">9,288 Cancelled Lines</div>
+                </div>
+                <div class="bg-white rounded-xl p-2 border border-rose-100">
+                  <div class="text-base sm:text-lg font-extrabold text-navy-900">24.9%</div>
+                  <div class="text-[10px] text-brand-muted font-medium">135k Missing CustID</div>
+                </div>
+                <div class="bg-white rounded-xl p-2 border border-rose-100">
+                  <div class="text-base sm:text-lg font-extrabold text-navy-900">5,268</div>
+                  <div class="text-[10px] text-brand-muted font-medium">Exact Duplicate Rows</div>
+                </div>
+              </div>
+              <p class="text-xs text-brand-ink leading-snug">
+                <strong>Key Caveat:</strong> Non-merchandise entries (Postage, Amazon fees, Manual/Bad Debt) and wash trades (e.g., <em>Paper Craft Little Birdie</em> ±£168.5k) distort uncleaned SKU tables.
+              </p>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN (7 cols): Monthly Seasonality Bar Chart -->
+          <div class="lg:col-span-7 exec-card p-5 flex flex-col justify-between">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-navy-900">Monthly Net Transaction Value (Dec 2010 – Nov 2011)</h3>
+                <p class="text-xs text-brand-muted">Pronounced Q4 ramp peaking in November (£1.462m) — up +125% vs. Q1–Q2 monthly average</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-brand-teal text-xs font-bold border border-teal-200">Peak: Nov £1.46m</span>
+            </div>
+
+            <!-- SVG Monthly Chart -->
+            <svg class="w-full h-auto max-h-[265px]" viewBox="0 0 640 265" role="img" aria-label="Monthly Net Transaction Value from Dec 2010 to Nov 2011 showing Q4 surge">
+              <!-- Horizontal reference lines -->
+              <line x1="45" y1="35" x2="620" y2="35" stroke="#edf1f7" stroke-dasharray="4 4"/>
+              <text x="38" y="39" text-anchor="end" fill="#94a3b8" font-size="10">£1.5m</text>
+
+              <line x1="45" y1="90" x2="620" y2="90" stroke="#edf1f7" stroke-dasharray="4 4"/>
+              <text x="38" y="94" text-anchor="end" fill="#94a3b8" font-size="10">£1.0m</text>
+
+              <line x1="45" y1="145" x2="620" y2="145" stroke="#edf1f7" stroke-dasharray="4 4"/>
+              <text x="38" y="149" text-anchor="end" fill="#94a3b8" font-size="10">£0.5m</text>
+
+              <line x1="45" y1="200" x2="620" y2="200" stroke="#cbd5e1" stroke-width="1.5"/>
+
+              <!-- Highlight box around Sept-Nov Q4 Surge -->
+              <rect x="466" y="16" width="144" height="184" rx="10" fill="#159b8a" fill-opacity="0.07" stroke="#159b8a" stroke-opacity="0.25" stroke-dasharray="4 3"/>
+              <text x="538" y="29" text-anchor="middle" fill="#159b8a" font-size="10" font-weight="800">Q4 PEAK WINDOW</text>
+
+              <!-- 12 Monthly Bars (Scale: £1.5m = 165px -> 110px per £1m, baseline y=200) -->
+              <!-- Dec 10: ~£0.75m -> h=82, y=118 -->
+              <rect class="chart-bar" x="55" y="118" width="32" height="82" rx="4" fill="#2878b5"/>
+              <text x="71" y="112" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">0.75</text>
+              <text x="71" y="218" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">Dec*</text>
+
+              <!-- Jan 11: ~£0.56m -> h=62, y=138 -->
+              <rect class="chart-bar" x="101" y="138" width="32" height="62" rx="4" fill="#2878b5"/>
+              <text x="117" y="132" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">0.56</text>
+              <text x="117" y="218" text-anchor="middle" fill="#475569" font-size="11">Jan</text>
+
+              <!-- Feb 11: ~£0.50m -> h=55, y=145 -->
+              <rect class="chart-bar" x="147" y="145" width="32" height="55" rx="4" fill="#2878b5"/>
+              <text x="163" y="139" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">0.50</text>
+              <text x="163" y="218" text-anchor="middle" fill="#475569" font-size="11">Feb</text>
+
+              <!-- Mar 11: ~£0.68m -> h=75, y=125 -->
+              <rect class="chart-bar" x="193" y="125" width="32" height="75" rx="4" fill="#2878b5"/>
+              <text x="209" y="119" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">0.68</text>
+              <text x="209" y="218" text-anchor="middle" fill="#475569" font-size="11">Mar</text>
+
+              <!-- Apr 11: ~£0.49m -> h=54, y=146 -->
+              <rect class="chart-bar" x="239" y="146" width="32" height="54" rx="4" fill="#2878b5"/>
+              <text x="255" y="140" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">0.49</text>
+              <text x="255" y="218" text-anchor="middle" fill="#475569" font-size="11">Apr</text>
+
+              <!-- May 11: ~£0.72m -> h=79, y=121 -->
+              <rect class="chart-bar" x="285" y="121" width="32" height="79" rx="4" fill="#2878b5"/>
+              <text x="301" y="115" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">0.72</text>
+              <text x="301" y="218" text-anchor="middle" fill="#475569" font-size="11">May</text>
+
+              <!-- Jun 11: ~£0.69m -> h=76, y=124 -->
+              <rect class="chart-bar" x="331" y="124" width="32" height="76" rx="4" fill="#2878b5"/>
+              <text x="347" y="118" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">0.69</text>
+              <text x="347" y="218" text-anchor="middle" fill="#475569" font-size="11">Jun</text>
+
+              <!-- Jul 11: ~£0.68m -> h=75, y=125 -->
+              <rect class="chart-bar" x="377" y="125" width="32" height="75" rx="4" fill="#2878b5"/>
+              <text x="393" y="119" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">0.68</text>
+              <text x="393" y="218" text-anchor="middle" fill="#475569" font-size="11">Jul</text>
+
+              <!-- Aug 11: ~£0.68m -> h=75, y=125 -->
+              <rect class="chart-bar" x="423" y="125" width="32" height="75" rx="4" fill="#2878b5"/>
+              <text x="439" y="119" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600">0.68</text>
+              <text x="439" y="218" text-anchor="middle" fill="#475569" font-size="11">Aug</text>
+
+              <!-- Sep 11: £1.020m -> h=112, y=88 -->
+              <rect class="chart-bar" x="474" y="88" width="34" height="112" rx="4" fill="#159b8a"/>
+              <text x="491" y="81" text-anchor="middle" fill="#17243a" font-size="11" font-weight="800">£1.02m</text>
+              <text x="491" y="218" text-anchor="middle" fill="#17243a" font-size="11" font-weight="700">Sep</text>
+
+              <!-- Oct 11: £1.071m -> h=118, y=82 -->
+              <rect class="chart-bar" x="521" y="82" width="34" height="118" rx="4" fill="#159b8a"/>
+              <text x="538" y="75" text-anchor="middle" fill="#17243a" font-size="11" font-weight="800">£1.07m</text>
+              <text x="538" y="218" text-anchor="middle" fill="#17243a" font-size="11" font-weight="700">Oct</text>
+
+              <!-- Nov 11: £1.462m -> h=161, y=39 -->
+              <rect class="chart-bar" x="568" y="39" width="34" height="161" rx="4" fill="#142744"/>
+              <text x="585" y="32" text-anchor="middle" fill="#142744" font-size="11" font-weight="800">£1.46m</text>
+              <text x="585" y="218" text-anchor="middle" fill="#142744" font-size="11" font-weight="800">Nov</text>
+
+              <text x="330" y="248" text-anchor="middle" fill="#617086" font-size="11">
+                *Dec 2010 full month shown; Dec 2011 omitted from bar chart (partial data ending 9 Dec 2011)
+              </text>
+            </svg>
+
+            <!-- Comparability Warning Banner -->
+            <div class="mt-2 bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-center gap-3">
+              <span class="px-2 py-1 rounded bg-brand-amber text-white text-[10px] font-extrabold uppercase shrink-0">Comparability Alert</span>
+              <p class="text-xs text-amber-950 leading-snug">
+                Dataset covers <strong>12 months + 9 days</strong> (Dec 1, 2010 – Dec 9, 2011). Never compare partial Dec 2011 against full months; align exact date ranges before setting YoY targets.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 4: PRODUCT PORTFOLIO: VALUE VS. VELOCITY (Insight 4) (1.5 Min)
+    ====================================================================== -->
+    <section class="slide bg-brand-canvas" data-slide="4" data-duration="1:30">
+      <div class="max-w-[1380px] w-full mx-auto h-full px-6 sm:px-12 py-5 sm:py-7 flex flex-col justify-between slide-body">
+        
+        <!-- Header -->
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-brand-line pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-amber">Insight 04 · Slide 04</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Product Portfolio: Value Leaders vs. Unit Velocity</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-slate-200/70 text-navy-900 text-xs font-semibold">Non-Merchandise Codes Excluded</span>
+        </div>
+
+        <!-- Dual Visual Comparison Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 my-auto py-2">
+          
+          <!-- LEFT: Top Merchandise by Net Value -->
+          <div class="exec-card p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-blue">Revenue Generators</span>
+                <h3 class="text-lg font-bold text-navy-900">Top 5 Merchandise by Net Value (£)</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-brand-blue text-xs font-bold">Net of Credits</span>
+            </div>
+
+            <svg class="w-full h-auto max-h-[255px]" viewBox="0 0 540 255" role="img" aria-label="Top 5 products by net value">
+              <!-- Row 1: Regency Cakestand 3 Tier (£164.8k) -->
+              <text x="0" y="24" fill="#17243a" font-size="12.5" font-weight="700">1. Regency Cakestand 3 Tier</text>
+              <rect x="0" y="31" width="445" height="22" rx="6" fill="#142744"/>
+              <text x="455" y="47" fill="#142744" font-size="13" font-weight="800">£164.8k</text>
+
+              <!-- Row 2: Party Bunting (£98.3k) -->
+              <text x="0" y="75" fill="#17243a" font-size="12.5" font-weight="600">2. Party Bunting</text>
+              <rect x="0" y="82" width="265" height="22" rx="6" fill="#2878b5"/>
+              <text x="275" y="98" fill="#17243a" font-size="13" font-weight="700">£98.3k</text>
+
+              <!-- Row 3: White Hanging Heart T-Light Holder (£97.9k) -->
+              <text x="0" y="126" fill="#17243a" font-size="12.5" font-weight="600">3. White Hanging Heart T-Light Holder</text>
+              <rect x="0" y="133" width="264" height="22" rx="6" fill="#2878b5"/>
+              <text x="274" y="149" fill="#17243a" font-size="13" font-weight="700">£97.9k</text>
+
+              <!-- Row 4: Jumbo Bag Red Retrospot (£92.4k) -->
+              <text x="0" y="177" fill="#17243a" font-size="12.5" font-weight="600">4. Jumbo Bag Red Retrospot</text>
+              <rect x="0" y="184" width="249" height="22" rx="6" fill="#2878b5"/>
+              <text x="259" y="200" fill="#17243a" font-size="13" font-weight="700">£92.4k</text>
+
+              <!-- Row 5: Rabbit Night Light (£66.8k) -->
+              <text x="0" y="228" fill="#17243a" font-size="12.5" font-weight="600">5. Rabbit Night Light</text>
+              <rect x="0" y="235" width="180" height="20" rx="6" fill="#4f95c9"/>
+              <text x="190" y="250" fill="#17243a" font-size="13" font-weight="700">£66.8k</text>
+            </svg>
+
+            <div class="mt-3 pt-2.5 border-t border-brand-line text-xs text-brand-muted flex items-center justify-between">
+              <span>Higher-ticket statement gifts &amp; homeware</span>
+              <span class="font-bold text-navy-900">Cakestand = 1.68× #2 item</span>
+            </div>
+          </div>
+
+          <!-- RIGHT: Top Merchandise by Net Units -->
+          <div class="exec-card p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-teal">Volume &amp; Fulfilment Drivers</span>
+                <h3 class="text-lg font-bold text-navy-900">Top 5 Merchandise by Net Units</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-brand-teal text-xs font-bold">Unit Velocity</span>
+            </div>
+
+            <svg class="w-full h-auto max-h-[255px]" viewBox="0 0 540 255" role="img" aria-label="Top 5 products by net units">
+              <!-- Row 1: Small Popcorn Holder (56.5k) -->
+              <text x="0" y="24" fill="#17243a" font-size="12.5" font-weight="700">1. Small Popcorn Holder</text>
+              <rect x="0" y="31" width="445" height="22" rx="6" fill="#0f766e"/>
+              <text x="455" y="47" fill="#0f766e" font-size="13" font-weight="800">56.5k</text>
+
+              <!-- Row 2: WW2 Gliders Asstd Designs (53.8k) -->
+              <text x="0" y="75" fill="#17243a" font-size="12.5" font-weight="600">2. WW2 Gliders Asstd Designs</text>
+              <rect x="0" y="82" width="424" height="22" rx="6" fill="#159b8a"/>
+              <text x="434" y="98" fill="#17243a" font-size="13" font-weight="700">53.8k</text>
+
+              <!-- Row 3: Jumbo Bag Red Retrospot (47.4k) -->
+              <text x="0" y="126" fill="#17243a" font-size="12.5" font-weight="600">3. Jumbo Bag Red Retrospot ★</text>
+              <rect x="0" y="133" width="373" height="22" rx="6" fill="#159b8a"/>
+              <text x="383" y="149" fill="#17243a" font-size="13" font-weight="700">47.4k</text>
+
+              <!-- Row 4: White Hanging Heart T-Light Holder (38.8k) -->
+              <text x="0" y="177" fill="#17243a" font-size="12.5" font-weight="600">4. White Hanging Heart T-Light Holder ★</text>
+              <rect x="0" y="184" width="305" height="22" rx="6" fill="#159b8a"/>
+              <text x="315" y="200" fill="#17243a" font-size="13" font-weight="700">38.8k</text>
+
+              <!-- Row 5: Assorted Colour Bird Ornament (36.2k) -->
+              <text x="0" y="228" fill="#17243a" font-size="12.5" font-weight="600">5. Assorted Colour Bird Ornament</text>
+              <rect x="0" y="235" width="285" height="20" rx="6" fill="#3ab4a4"/>
+              <text x="295" y="250" fill="#17243a" font-size="13" font-weight="700">36.2k</text>
+            </svg>
+
+            <div class="mt-3 pt-2.5 border-t border-brand-line text-xs text-brand-muted flex items-center justify-between">
+              <span>★ Dual-engine SKUs (Top 5 in both value &amp; volume)</span>
+              <span class="font-bold text-brand-teal">Core replenishment anchors</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Executive Takeaway Callout -->
+        <div class="exec-card p-4 bg-teal-50/60 border-l-4 border-l-brand-teal flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start sm:items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-brand-teal text-white text-xs font-extrabold uppercase shrink-0">Buying Takeaway</span>
+            <p class="text-xs sm:text-sm text-navy-900 font-medium leading-snug">
+              Manage two distinct replenishment tracks: protect availability on high-ticket value heroes (<em>Regency Cakestand</em>) and automate safety stock on high-velocity staples (<em>Popcorn Holder, Jumbo Bag</em>)—<strong>after verifying SKU gross margins and supplier lead times</strong>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 5: INTERNATIONAL & IRELAND DEEP DIVE (Insights 2 & 3) (2 Min)
+    ====================================================================== -->
+    <section class="slide bg-brand-canvas" data-slide="5" data-duration="2:00">
+      <div class="max-w-[1380px] w-full mx-auto h-full px-6 sm:px-12 py-5 sm:py-7 flex flex-col justify-between slide-body">
+        
+        <!-- Header -->
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-brand-line pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Insights 02 &amp; 03 · Slide 05</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">International Footprint &amp; Ireland Account Deep Dive</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-rose-100 text-brand-red text-xs font-bold">Critical Finding: 2 Accounts = 98.3% of Identified Irish Sales</span>
+        </div>
+
+        <!-- Two-Panel Executive Visual -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-auto py-2">
+          
+          <!-- LEFT PANEL (5 cols): Top 5 Markets & Avg Invoice Pill -->
+          <div class="lg:col-span-5 exec-card p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-base sm:text-lg font-bold text-navy-900">Top 5 Markets by Net Value</h3>
+                <span class="text-xs text-brand-muted font-medium">Filtered Country Base</span>
+              </div>
+
+              <!-- SVG Horizontal Market Chart -->
+              <svg class="w-full h-auto max-h-[215px]" viewBox="0 0 440 215" role="img" aria-label="Top 5 markets: UK £8.288m, Netherlands £283k, Ireland £264k, Germany £201k, France £182k">
+                <!-- UK (£8.288m = 84.7%) -->
+                <text x="0" y="22" fill="#142744" font-size="12.5" font-weight="800">1. United Kingdom (84.7%)</text>
+                <rect x="0" y="29" width="350" height="20" rx="5" fill="#142744"/>
+                <text x="358" y="44" fill="#142744" font-size="12.5" font-weight="800">£8.29m</text>
+
+                <!-- Netherlands (£283k = 2.9%) -->
+                <text x="0" y="68" fill="#17243a" font-size="12" font-weight="600">2. Netherlands (2.9%)</text>
+                <rect x="0" y="75" width="22" height="18" rx="4" fill="#2878b5"/>
+                <text x="30" y="89" fill="#17243a" font-size="12" font-weight="700">£283k</text>
+
+                <!-- Ireland (£264k = 2.7%) - Highlighted -->
+                <rect x="-4" y="100" width="444" height="38" rx="6" fill="#fff1f2"/>
+                <text x="4" y="114" fill="#c85c62" font-size="12.5" font-weight="800">3. Ireland / EIRE (2.7% · Rank #3)</text>
+                <rect x="4" y="119" width="20" height="16" rx="4" fill="#c85c62"/>
+                <text x="32" y="132" fill="#c85c62" font-size="12.5" font-weight="800">£264.4k</text>
+
+                <!-- Germany (£201k = 2.1%) -->
+                <text x="0" y="156" fill="#17243a" font-size="12" font-weight="600">4. Germany (2.1%)</text>
+                <rect x="0" y="162" width="16" height="18" rx="4" fill="#159b8a"/>
+                <text x="24" y="176" fill="#17243a" font-size="12" font-weight="700">£201k</text>
+
+                <!-- France (£182k = 1.9%) -->
+                <text x="0" y="198" fill="#17243a" font-size="12" font-weight="600">5. France (1.9%)</text>
+                <rect x="0" y="202" width="14" height="13" rx="4" fill="#159b8a"/>
+                <text x="22" y="213" fill="#17243a" font-size="12" font-weight="700">£182k</text>
+              </svg>
+            </div>
+
+            <!-- Avg Invoice Comparison Pill Box -->
+            <div class="mt-3 bg-navy-900 text-white rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-300">Average Net Revenue / Invoice</span>
+                <span class="px-2 py-0.5 rounded bg-brand-teal text-[11px] font-extrabold">2.11× UK Basket</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-white/10 rounded-xl p-2 border border-teal-400/40">
+                  <div class="text-xl font-extrabold text-teal-300">£755</div>
+                  <div class="text-[11px] text-slate-200 font-semibold">Ireland</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-2">
+                  <div class="text-xl font-extrabold text-white">£413</div>
+                  <div class="text-[11px] text-slate-300">France</div>
+                </div>
+                <div class="bg-white/10 rounded-xl p-2">
+                  <div class="text-xl font-extrabold text-white">£358</div>
+                  <div class="text-[11px] text-slate-300">UK Core</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT PANEL (7 cols): Ireland Account Stacked Bar + Monthly Spike Chart -->
+          <div class="lg:col-span-7 exec-card p-5 flex flex-col justify-between gap-3">
+            
+            <!-- Top Half: Stacked Concentration Bar -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-navy-900">Ireland Identified Customer Concentration (£251.4k ID Base)</h3>
+                  <p class="text-xs text-brand-muted">Only 3 identified CustomerIDs exist in Ireland (+£13.0k anonymous across 41 invoices)</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-brand-red text-xs font-extrabold">Top 2 = 98.27%</span>
+              </div>
+
+              <!-- Stacked Horizontal Bar SVG -->
+              <svg class="w-full h-auto max-h-[95px]" viewBox="0 0 620 95" role="img" aria-label="Account 14911: 52.97%, Account 14156: 45.30%, Account 14016: 1.73%">
+                <!-- Segment 1: Account 14911 (52.97% -> width 328) -->
+                <rect x="0" y="8" width="326" height="42" rx="7" fill="#142744"/>
+                <text x="163" y="27" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">Account #14911 · £132.6k</text>
+                <text x="163" y="42" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700">52.97% Share</text>
+
+                <!-- Segment 2: Account 14156 (45.30% -> width 281) -->
+                <rect x="329" y="8" width="278" height="42" rx="7" fill="#159b8a"/>
+                <text x="468" y="27" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">Account #14156 · £113.4k</text>
+                <text x="468" y="42" text-anchor="middle" fill="#ccfbf1" font-size="11" font-weight="700">45.30% Share</text>
+
+                <!-- Segment 3: Account 14016 (1.73% -> width 11) -->
+                <rect x="610" y="8" width="10" height="42" rx="3" fill="#e7a23b"/>
+
+                <!-- Legend / Callout Footer -->
+                <circle cx="8" cy="70" r="5" fill="#e7a23b"/>
+                <text x="18" y="74" fill="#17243a" font-size="11.5" font-weight="700">Account #14016: £4.3k (1.73%)</text>
+                <text x="620" y="74" text-anchor="end" fill="#617086" font-size="11.5">Anonymous Irish sales: £13.0k (4.9% of £264.4k total)</text>
+              </svg>
+            </div>
+
+            <!-- Bottom Half: Irish Monthly Spike Mini-Chart -->
+            <div class="pt-3 border-t border-brand-line">
+              <div class="flex items-center justify-between mb-1">
+                <h4 class="text-sm font-bold text-navy-900">Irish Monthly Net Value: Sharp July &amp; September Bulk Spikes</h4>
+                <span class="text-xs font-semibold text-brand-teal">Jul £42.7k · Sep £42.6k</span>
+              </div>
+
+              <svg class="w-full h-auto max-h-[145px]" viewBox="0 0 620 145" role="img" aria-label="Irish monthly sales highlighting July £42.7k and September £42.6k peaks">
+                <line x1="20" y1="115" x2="605" y2="115" stroke="#cbd5e1" stroke-width="1.2"/>
+
+                <!-- 13 Bars (Dec 10 to Dec 11; Scale: £45k = 90px -> 2px per £1k, baseline y=115) -->
+                <!-- Dec 10: ~£9k -> h=18, y=97 -->
+                <rect x="28" y="97" width="28" height="18" rx="3" fill="#94a3b8"/>
+                <text x="42" y="130" text-anchor="middle" fill="#64748b" font-size="10">Dec*</text>
+
+                <!-- Jan: ~£21.5k -> h=43, y=72 -->
+                <rect x="72" y="72" width="28" height="43" rx="3" fill="#2878b5"/>
+                <text x="86" y="130" text-anchor="middle" fill="#64748b" font-size="10">Jan</text>
+
+                <!-- Feb: ~£10k -> h=20, y=95 -->
+                <rect x="116" y="95" width="28" height="20" rx="3" fill="#2878b5"/>
+                <text x="130" y="130" text-anchor="middle" fill="#64748b" font-size="10">Feb</text>
+
+                <!-- Mar: ~£19k -> h=38, y=77 -->
+                <rect x="160" y="77" width="28" height="38" rx="3" fill="#2878b5"/>
+                <text x="174" y="130" text-anchor="middle" fill="#64748b" font-size="10">Mar</text>
+
+                <!-- Apr: ~£7.5k -> h=15, y=100 -->
+                <rect x="204" y="100" width="28" height="15" rx="3" fill="#2878b5"/>
+                <text x="218" y="130" text-anchor="middle" fill="#64748b" font-size="10">Apr</text>
+
+                <!-- May: ~£18k -> h=36, y=79 -->
+                <rect x="248" y="79" width="28" height="36" rx="3" fill="#2878b5"/>
+                <text x="262" y="130" text-anchor="middle" fill="#64748b" font-size="10">May</text>
+
+                <!-- Jun: ~£20k -> h=40, y=75 -->
+                <rect x="292" y="75" width="28" height="40" rx="3" fill="#2878b5"/>
+                <text x="306" y="130" text-anchor="middle" fill="#64748b" font-size="10">Jun</text>
+
+                <!-- Jul: £42.7k -> h=85, y=30 -->
+                <rect x="336" y="30" width="28" height="85" rx="4" fill="#c85c62"/>
+                <text x="350" y="23" text-anchor="middle" fill="#c85c62" font-size="10.5" font-weight="800">£42.7k</text>
+                <text x="350" y="130" text-anchor="middle" fill="#c85c62" font-size="10" font-weight="800">Jul</text>
+
+                <!-- Aug: ~£12k -> h=24, y=91 -->
+                <rect x="380" y="91" width="28" height="24" rx="3" fill="#2878b5"/>
+                <text x="394" y="130" text-anchor="middle" fill="#64748b" font-size="10">Aug</text>
+
+                <!-- Sep: £42.6k -> h=85, y=30 -->
+                <rect x="424" y="30" width="28" height="85" rx="4" fill="#c85c62"/>
+                <text x="438" y="23" text-anchor="middle" fill="#c85c62" font-size="10.5" font-weight="800">£42.6k</text>
+                <text x="438" y="130" text-anchor="middle" fill="#c85c62" font-size="10" font-weight="800">Sep</text>
+
+                <!-- Oct: ~£23.5k -> h=47, y=68 -->
+                <rect x="468" y="68" width="28" height="47" rx="3" fill="#159b8a"/>
+                <text x="482" y="130" text-anchor="middle" fill="#475569" font-size="10">Oct</text>
+
+                <!-- Nov: £30.4k -> h=61, y=54 -->
+                <rect x="512" y="54" width="28" height="61" rx="3" fill="#159b8a"/>
+                <text x="526" y="48" text-anchor="middle" fill="#159b8a" font-size="10" font-weight="700">£30.4k</text>
+                <text x="526" y="130" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">Nov</text>
+
+                <!-- Dec 11 partial: ~£7.3k -> h=15, y=100 -->
+                <rect x="556" y="100" width="28" height="15" rx="3" fill="#94a3b8"/>
+                <text x="570" y="130" text-anchor="middle" fill="#64748b" font-size="10">Dec*</text>
+              </svg>
+              <p class="text-[11px] text-brand-muted mt-0.5">
+                Unlike the UK's smooth Nov build, Ireland exhibits lumpy B2B/wholesale-style spikes in July &amp; September—confirming the urgency of account-level diagnostics.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 6: TOP 3 STRATEGIC CALLS TO ACTION & PRE-INVESTMENT QUESTIONS (1.5 Min)
+    ====================================================================== -->
+    <section class="slide bg-brand-canvas" data-slide="6" data-duration="1:30">
+      <div class="max-w-[1380px] w-full mx-auto h-full px-6 sm:px-12 py-5 sm:py-7 flex flex-col justify-between slide-body">
+        
+        <!-- Header -->
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-brand-line pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-teal">Decision &amp; Execution Roadmap · Slide 06</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Top 3 Strategic Calls to Action</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-navy-900 text-white text-xs font-bold">Immediate 30–60 Day Priorities</span>
+        </div>
+
+        <!-- 3 Bold Action Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 my-auto py-2">
+          
+          <!-- CTA 1 -->
+          <div class="exec-card p-5 flex flex-col justify-between border-t-[5px] border-t-brand-red">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-lg bg-brand-red text-white font-extrabold text-xs tracking-wider uppercase">CTA 01 · Immediate</span>
+                <span class="text-xs font-bold text-brand-muted">Key Account Mgmt</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-navy-900 leading-snug">
+                Protect &amp; Audit Top Two Irish Accounts
+              </h3>
+              <p class="text-xs sm:text-sm text-brand-muted mt-2 leading-relaxed">
+                Safeguard the <strong>£246.0k</strong> combined revenue generated by <strong>#14911</strong> and <strong>#14156</strong> (98.3% of identified Irish sales).
+              </p>
+              <ul class="mt-3 space-y-2 text-xs sm:text-sm text-brand-ink">
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-red mt-1.5 shrink-0"></span>
+                  <span>Conduct executive reviews to lock in forward order forecasts and SLAs.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-red mt-1.5 shrink-0"></span>
+                  <span>Deconstruct SKU mix and verify whether July/Sept spikes are repeatable bulk cycles.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-red mt-1.5 shrink-0"></span>
+                  <span>Establish safety-stock contingency for their top-ordered lines.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-4 pt-2.5 border-t border-brand-line text-xs font-bold text-brand-red">
+              Impact: Mitigates single-market revenue cliff
+            </div>
+          </div>
+
+          <!-- CTA 2 -->
+          <div class="exec-card p-5 flex flex-col justify-between border-t-[5px] border-t-brand-teal">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-lg bg-brand-teal text-white font-extrabold text-xs tracking-wider uppercase">CTA 02 · Growth &amp; Stock</span>
+                <span class="text-xs font-bold text-brand-muted">Commercial &amp; Buying</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-navy-900 leading-snug">
+                Launch Controlled Irish Pilot &amp; Peak Inventory Plan
+              </h3>
+              <p class="text-xs sm:text-sm text-brand-muted mt-2 leading-relaxed">
+                Diversify beyond a 2-buyer Irish base while locking Q4 stock cover around the Sept–Nov uplift.
+              </p>
+              <ul class="mt-3 space-y-2 text-xs sm:text-sm text-brand-ink">
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-teal mt-1.5 shrink-0"></span>
+                  <span>Run a capped, measurable B2B/trade acquisition pilot in Ireland before scaling spend.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-teal mt-1.5 shrink-0"></span>
+                  <span>Dual-track Q4 buying across value heroes (<em>Cakestand</em>) and volume staples (<em>Popcorn Holder</em>).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-teal mt-1.5 shrink-0"></span>
+                  <span>Validate peak orders against full-year seasonal SKU data &amp; supplier lead times.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-4 pt-2.5 border-t border-brand-line text-xs font-bold text-brand-teal">
+              Impact: Captures Q4 peak without overstocking
+            </div>
+          </div>
+
+          <!-- CTA 3 -->
+          <div class="exec-card p-5 flex flex-col justify-between border-t-[5px] border-t-brand-blue">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-lg bg-brand-blue text-white font-extrabold text-xs tracking-wider uppercase">CTA 03 · Governance</span>
+                <span class="text-xs font-bold text-brand-muted">Finance &amp; BI</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-navy-900 leading-snug">
+                Enforce Board-Grade Reporting &amp; Data Hygiene
+              </h3>
+              <p class="text-xs sm:text-sm text-brand-muted mt-2 leading-relaxed">
+                Eliminate accounting noise and reconcile raw transaction sums to verified statutory revenue.
+              </p>
+              <ul class="mt-3 space-y-2 text-xs sm:text-sm text-brand-ink">
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-blue mt-1.5 shrink-0"></span>
+                  <span>Strip non-merchandise codes (<code>POST</code>, <code>DOT</code>, <code>AMAZONFEE</code>, <code>M</code>) from product/market views.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-blue mt-1.5 shrink-0"></span>
+                  <span>Separate invoice cancellations (£897k) from true merchandise returns &amp; credit notes.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-blue mt-1.5 shrink-0"></span>
+                  <span>Standardize net sales definitions (VAT/discounts) and integrate SKU gross margin.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-4 pt-2.5 border-t border-brand-line text-xs font-bold text-brand-blue">
+              Impact: Single source of truth for board decisions
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Strip: 4 Critical Pre-Investment Questions -->
+        <div class="bg-navy-900 text-white rounded-2xl p-4 sm:px-6 sm:py-4 shadow-lg">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">4 Critical Pre-Investment Questions Before Capital Commitment</span>
+            <span class="text-[11px] text-slate-300 hidden sm:inline">Required from Finance, Buying &amp; Account Teams</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
+              <div class="text-[11px] font-bold text-teal-300 uppercase">01 · Unit Economics</div>
+              <div class="text-xs text-slate-100 mt-0.5 font-medium">What is the true gross margin &amp; fulfilment cost by top SKU?</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
+              <div class="text-[11px] font-bold text-teal-300 uppercase">02 · Supply Chain</div>
+              <div class="text-xs text-slate-100 mt-0.5 font-medium">Which supplier lead times &amp; MOQs constrain Q4 replenishment?</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
+              <div class="text-[11px] font-bold text-teal-300 uppercase">03 · Buyer Archetype</div>
+              <div class="text-xs text-slate-100 mt-0.5 font-medium">Are #14911 &amp; #14156 wholesale distributors, resellers, or retail?</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
+              <div class="text-[11px] font-bold text-teal-300 uppercase">04 · Forward Demand</div>
+              <div class="text-xs text-slate-100 mt-0.5 font-medium">Can top Irish accounts share 6–12 month forward order schedules?</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Presentation Control HUD -->
+  <footer class="h-14 bg-navy-950 border-t border-white/10 px-4 sm:px-8 flex items-center justify-between text-white z-30 shrink-0 relative">
+    <!-- Top thin progress bar -->
+    <div class="absolute top-0 left-0 right-0 h-[3px] bg-white/10">
+      <div id="progress-bar" class="h-full bg-brand-teal transition-all duration-300" style="width: 16.66%;"></div>
+    </div>
+
+    <!-- Left: Slide Title & Pace Guide -->
+    <div class="flex items-center gap-3 min-w-0">
+      <span id="slide-counter" class="font-mono text-xs sm:text-sm font-bold bg-white/10 px-2.5 py-1 rounded-md text-teal-300 shrink-0">01 / 06</span>
+      <span id="slide-title-label" class="text-xs sm:text-sm font-medium text-slate-300 truncate hidden sm:inline">Title &amp; Executive Headline</span>
+      <span id="slide-pace-badge" class="text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-400 border border-white/10 hidden md:inline">Target: 1:00</span>
+    </div>
+
+    <!-- Center: Slide Dots -->
+    <div id="slide-dots" class="flex items-center gap-2">
+      <button onclick="goToSlide(0)" class="w-2.5 h-2.5 rounded-full bg-brand-teal transition-all" aria-label="Slide 1"></button>
+      <button onclick="goToSlide(1)" class="w-2.5 h-2.5 rounded-full bg-white/25 hover:bg-white/50 transition-all" aria-label="Slide 2"></button>
+      <button onclick="goToSlide(2)" class="w-2.5 h-2.5 rounded-full bg-white/25 hover:bg-white/50 transition-all" aria-label="Slide 3"></button>
+      <button onclick="goToSlide(3)" class="w-2.5 h-2.5 rounded-full bg-white/25 hover:bg-white/50 transition-all" aria-label="Slide 4"></button>
+      <button onclick="goToSlide(4)" class="w-2.5 h-2.5 rounded-full bg-white/25 hover:bg-white/50 transition-all" aria-label="Slide 5"></button>
+      <button onclick="goToSlide(5)" class="w-2.5 h-2.5 rounded-full bg-white/25 hover:bg-white/50 transition-all" aria-label="Slide 6"></button>
+    </div>
+
+    <!-- Right: Speaker Timer, Fullscreen & Prev/Next Controls -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- 10-Min Speaker Timer -->
+      <button id="timer-btn" onclick="toggleTimer()" title="Click to Start/Pause 10-Min Briefing Timer (Double-click to reset)" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 text-xs font-mono font-semibold text-slate-200 transition">
+        <span id="timer-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+        <span id="timer-display">10:00</span>
+      </button>
+
+      <!-- Fullscreen Toggle -->
+      <button onclick="toggleFullscreen()" title="Toggle Fullscreen Presentation Mode" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 text-slate-200 transition hidden sm:flex items-center justify-center" aria-label="Toggle Fullscreen">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+        </svg>
+      </button>
+
+      <!-- Prev / Next Buttons -->
+      <div class="flex items-center gap-1.5">
+        <button id="prev-btn" onclick="prevSlide()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 disabled:opacity-35 disabled:pointer-events-none text-xs font-semibold flex items-center gap-1 transition" aria-label="Previous Slide">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span class="hidden sm:inline">Prev</span>
+        </button>
+        <button id="next-btn" onclick="nextSlide()" class="px-3.5 py-1.5 rounded-lg bg-brand-teal hover:bg-teal-500 disabled:opacity-35 disabled:pointer-events-none text-white text-xs font-bold flex items-center gap-1 transition shadow-sm" aria-label="Next Slide">
+          <span>Next</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // Slide Metadata & State
+  const slideTitles = [
+    "Title & Executive Headline",
+    "Top 5 Commercial Insights — Overview Matrix",
+    "Revenue Bridge, Adjustments & Seasonality",
+    "Product Portfolio: Value vs. Unit Velocity",
+    "International & Ireland Account Deep Dive",
+    "Top 3 Strategic Calls to Action"
+  ];
+
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('#slide-dots button');
+  const totalSlides = slides.length;
+  let currentIndex = 0;
+
+  // Initialize presentation state
+  function updateDeck() {
+    slides.forEach((slide, idx) => {
+      if (idx === currentIndex) {
+        slide.classList.add('active');
+      } else {
+        slide.classList.remove('active');
+      }
+    });
+
+    // Update dots
+    dots.forEach((dot, idx) => {
+      if (idx === currentIndex) {
+        dot.className = "w-6 h-2.5 rounded-full bg-brand-teal transition-all";
+      } else {
+        dot.className = "w-2.5 h-2.5 rounded-full bg-white/25 hover:bg-white/50 transition-all";
+      }
+    });
+
+    // Update counter, title, pace & progress bar
+    const numStr = String(currentIndex + 1).padStart(2, '0');
+    const totStr = String(totalSlides).padStart(2, '0');
+    document.getElementById('slide-counter').textContent = `${numStr} / ${totStr}`;
+    document.getElementById('slide-title-label').textContent = slideTitles[currentIndex];
+    document.getElementById('slide-pace-badge').textContent = `Pace: ${slides[currentIndex].dataset.duration}`;
+    document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
+
+    // Button states
+    document.getElementById('prev-btn').disabled = currentIndex === 0;
+    document.getElementById('next-btn').disabled = currentIndex === totalSlides - 1;
+  }
+
+  function nextSlide() {
+    if (currentIndex < totalSlides - 1) {
+      currentIndex++;
+      updateDeck();
+    }
+  }
+
+  function prevSlide() {
+    if (currentIndex > 0) {
+      currentIndex--;
+      updateDeck();
+    }
+  }
+
+  function goToSlide(index) {
+    if (index >= 0 && index < totalSlides) {
+      currentIndex = index;
+      updateDeck();
+    }
+  }
+
+  // Keyboard Navigation (Left, Right, Space, PageUp, PageDown)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      nextSlide();
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      prevSlide();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      goToSlide(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      goToSlide(totalSlides - 1);
+    }
+  });
+
+  // Touch Swipe Navigation for Tablet/Mobile
+  let touchStartX = 0;
+  let touchEndX = 0;
+  const stage = document.getElementById('deck-stage');
+
+  stage.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  stage.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) nextSlide();
+      else prevSlide();
+    }
+  }, { passive: true });
+
+  // 10-Minute Executive Briefing Countdown Timer
+  let timerSeconds = 600; // 10 minutes
+  let timerInterval = null;
+  let timerRunning = false;
+
+  function formatTime(secs) {
+    const absSecs = Math.abs(secs);
+    const m = String(Math.floor(absSecs / 60)).padStart(2, '0');
+    const s = String(absSecs % 60).padStart(2, '0');
+    return (secs < 0 ? '-' : '') + `${m}:${s}`;
+  }
+
+  function toggleTimer() {
+    const dot = document.getElementById('timer-dot');
+    const display = document.getElementById('timer-display');
+
+    if (timerRunning) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      dot.className = "w-2 h-2 rounded-full bg-amber-400";
+    } else {
+      timerRunning = true;
+      dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        display.textContent = formatTime(timerSeconds);
+        if (timerSeconds <= 120 && timerSeconds > 0) {
+          display.classList.add('text-amber-300');
+        } else if (timerSeconds <= 0) {
+          display.classList.remove('text-amber-300');
+          display.classList.add('text-rose-400');
+          dot.className = "w-2 h-2 rounded-full bg-rose-500 animate-ping";
+        }
+      }, 1000);
+    }
+  }
+
+  // Double-click timer to reset to 10:00
+  document.getElementById('timer-btn').addEventListener('dblclick', () => {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    timerSeconds = 600;
+    const display = document.getElementById('timer-display');
+    display.textContent = "10:00";
+    display.className = "";
+    document.getElementById('timer-dot').className = "w-2 h-2 rounded-full bg-slate-400";
+  });
+
+  // Fullscreen Toggle
+  function toggleFullscreen() {
+    try {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
+    } catch (err) {
+      // Gracefully ignore if blocked by iframe sandbox
+    }
+  }
+
+  // Initial render
+  updateDeck();
+</script>
+</body>
+</html>
